@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_manga_kanban" model="ir.ui.view">
+            <field name="name">libreria.manga.kanban</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <kanban class="o_libreria_gallery" archivable="false" default_order="write_date desc">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="image"/>
+                    <field name="type"/>
+                    <field name="lectura"/>
+                    <field name="estado_publicacion"/>
+                    <field name="capitulos"/>
+                    <field name="is_favorite"/>
+                    <field name="genero_ids"/>
+                    <field name="write_date"/>
+
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_mg_card oe_kanban_global_click">
+                                <div class="o_mg_cover">
+                                    <field name="image" widget="image" nolabel="1" class="o_mg_img"/>
+                                    <span class="o_mg_fav">
+                                        <field name="is_favorite" widget="priority" nolabel="1"/>
+                                    </span>
+                                    <span t-if="record.lectura.raw_value == 'leido'" class="o_mg_read">
+                                        <i class="fa fa-check" aria-hidden="true"/> Leído
+                                    </span>
+                                </div>
+                                <div class="o_mg_body">
+                                    <div class="o_mg_title" t-att-title="record.name.value"><field name="name"/></div>
+                                    <div class="o_mg_meta">
+                                        <span t-if="record.type.raw_value"><field name="type"/></span>
+                                        <span t-if="record.capitulos.raw_value"><field name="capitulos"/> cap.</span>
+                                        <span t-if="record.estado_publicacion.raw_value == 'publicandose'"
+                                              class="o_mg_pub o_mg_pub_publicandose"
+                                              t-att-title="record.estado_publicacion.value">Publicándose</span>
+                                        <span t-elif="record.estado_publicacion.raw_value"
+                                              t-attf-class="o_mg_pub o_mg_pub_#{record.estado_publicacion.raw_value}">
+                                            <field name="estado_publicacion"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_mg_genres" t-if="record.genero_ids.raw_value.length">
+                                        <field name="genero_ids" widget="many2many_tags"/>
+                                        <span t-if="record.genero_ids.raw_value.length &gt; 1" class="o_mg_more"
+                                              t-esc="'+' + (record.genero_ids.raw_value.length - 1)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        <record id="view_manga_list" model="ir.ui.view">
+            <field name="name">libreria.manga.list</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <list string="Biblioteca Mangas" class="o_libreria_list" multi_edit="1" editable="bottom">
+                    <field name="is_favorite" widget="priority" nolabel="1" width="48px"/>
+                    <field name="image" widget="image" options="{'size': [48, 72]}" string="Portada" class="o_ll_cover" width="72px"/>
+                    <field name="name" string="Título" class="o_ll_title"/>
+                    <field name="type" widget="badge" decoration-info="type == '1'" decoration-warning="type == '2'" decoration-success="type == '3'" string="Tipo" width="110px"/>
+                    <field name="capitulos" string="Capítulos" sum="Total capítulos" width="110px"/>
+                    <field name="lectura" widget="badge" decoration-success="lectura == 'leido'" decoration-info="lectura == 'leyendo'" decoration-muted="lectura == 'no_leido'" string="Lectura" width="110px"/>
+                    <field name="estado_publicacion" widget="badge" decoration-info="estado_publicacion == 'publicandose'" decoration-muted="estado_publicacion == 'finalizado'" optional="show" width="130px"/>
+                    <field name="genero_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_manga_form" model="ir.ui.view">
+            <field name="name">libreria.manga.form</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <form string="Ficha" class="o_libreria_ficha">
+                    <sheet>
+                        <div class="o_mf_layout">
+                            <div class="o_mf_cover_col">
+                                <div class="o_mf_cover">
+                                    <field name="image" widget="image" nolabel="1" options='{"preview_image": "image"}'/>
+                                    <span class="o_mf_fav" title="Favorito">
+                                        <field name="is_favorite" widget="priority" nolabel="1"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="o_mf_main">
+                                <div class="o_mf_kicker">
+                                    <field name="type" widget="badge" readonly="1" invisible="not type"/>
+                                    <field name="estado_publicacion" widget="badge" readonly="1" invisible="not estado_publicacion"
+                                           decoration-info="estado_publicacion == 'publicandose'"
+                                           decoration-muted="estado_publicacion == 'finalizado'"/>
+                                    <field name="lectura" widget="badge" readonly="1" invisible="lectura != 'leido'" decoration-success="lectura == 'leido'"/>
+                                </div>
+
+                                <div class="oe_title o_mf_title">
+                                    <label for="name" string="Título del Manga" invisible="type != '1'"/>
+                                    <label for="name" string="Título del Manhua" invisible="type != '2'"/>
+                                    <label for="name" string="Título del Manhwa" invisible="type != '3'"/>
+                                    <label for="name" string="Título" invisible="type in ['1','2','3']"/>
+                                    <h1>
+                                        <field name="name" widget="text" placeholder="Ej. One piece" rows="1"/>
+                                    </h1>
+                                </div>
+
+                                <div class="o_mf_cards">
+                                    <group string="Información" class="o_mf_card">
+                                        <field name="type" widget="radio" options="{'horizontal': true}" class="o_mf_type"/>
+                                        <field name="genero_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    </group>
+                                    <group string="Progreso" class="o_mf_card">
+                                        <field name="capitulos" widget="chapter_stepper"/>
+                                        <field name="lectura" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="estado_publicacion" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_manga_search" model="ir.ui.view">
+            <field name="name">libreria.manga.search</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Título o contenido"/>
+                    <field name="genero_ids"/>
+                    <field name="is_favorite"/>
+
+                    <filter name="filter_favorito" string="Favoritos" domain="[('is_favorite', '=', 'si')]"/>
+                    <separator/>
+
+                    <filter name="filter_leido" string="Leídos" domain="[('lectura', '=', 'leido')]"/>
+                    <filter name="filter_no_leido" string="Pendientes" domain="[('lectura', '=', 'no_leido')]"/>
+
+                    <separator/>
+
+                    <filter name="filter_publicandose" string="Publicándose" domain="[('estado_publicacion', '=', 'publicandose')]"/>
+                    <filter name="filter_finalizado" string="Finalizados" domain="[('estado_publicacion', '=', 'finalizado')]"/>
+
+                    <separator/>
+
+                    <filter name="filter_type_manga" string="Manga" domain="[('type', '=', '1')]"/>
+                    <filter name="filter_type_manhua" string="Manhua" domain="[('type', '=', '2')]"/>
+                    <filter name="filter_type_manhwa" string="Manhwa" domain="[('type', '=', '3')]"/>
+
+                    <group expand="0" string="Agrupar por...">
+                        <filter name="group_by_type" string="Tipo de obra" context="{'group_by': 'type'}"/>
+                        <filter name="group_by_estado" string="Estado de publicación" context="{'group_by': 'estado_publicacion'}"/>
+                        <filter name="group_by_lectura" string="Lectura" context="{'group_by': 'lectura'}"/>
+                    </group>
+
+                    <searchpanel>
+                        <field name="is_favorite" string="Favoritos" enable_counters="1" select="multi" icon="fa-star"/>
+                        <field name="type" string="Tipo" icon="fa-filter" enable_counters="1" select="multi"/>
+                        <field name="lectura" string="Lectura" icon="fa-book" enable_counters="1" select="multi"/>
+                        <field name="estado_publicacion" string="Publicación" icon="fa-rss" enable_counters="1" select="multi"/>
+                        <field name="genero_ids" string="Géneros" icon="fa-tags" enable_counters="1" select="multi"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_manga_graph" model="ir.ui.view">
+            <field name="name">libreria.manga.graph</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <graph string="Mangas por tipo de obra y lectura" type="bar" stacked="True">
+                    <field name="type"/>
+                    <field name="lectura"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_manga_pivot" model="ir.ui.view">
+            <field name="name">libreria.manga.pivot</field>
+            <field name="model">libreria.manga</field>
+            <field name="arch" type="xml">
+                <pivot string="Análisis de Lectura">
+                    <field name="type" type="row"/>
+                    <field name="lectura" type="col"/>
+                    <field name="capitulos" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_manga_window" model="ir.actions.act_window">
+            <field name="name">Mangas</field>
+            <field name="res_model">libreria.manga</field>
+            <field name="view_mode">kanban,list,graph,pivot,form</field>
+            <field name="context">{'pivot_measures': ['__count', 'capitulos']}</field>
+        </record>
+
+        <record id="view_libro_kanban" model="ir.ui.view">
+            <field name="name">libreria.libro.kanban</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <kanban class="o_libreria_gallery" archivable="false">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="autor"/>
+                    <field name="paginas"/>
+                    <field name="image"/>
+                    <field name="lectura"/>
+                    <field name="is_favorite"/>
+                    <field name="genero_ids"/>
+
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_mg_card oe_kanban_global_click">
+                                <div class="o_mg_cover">
+                                    <field name="image" widget="image" nolabel="1" class="o_mg_img"/>
+                                    <span class="o_mg_fav">
+                                        <field name="is_favorite" widget="priority" nolabel="1"/>
+                                    </span>
+                                    <span t-if="record.lectura.raw_value == 'leido'" class="o_mg_read">
+                                        <i class="fa fa-check" aria-hidden="true"/> Leído
+                                    </span>
+                                    <span t-elif="record.lectura.raw_value == 'leyendo'" class="o_mg_read o_mg_reading">
+                                        <i class="fa fa-bookmark" aria-hidden="true"/> Leyendo
+                                    </span>
+                                </div>
+                                <div class="o_mg_body">
+                                    <div class="o_mg_title" t-att-title="record.name.value"><field name="name"/></div>
+                                    <div class="o_mg_author" t-if="record.autor.raw_value" t-att-title="record.autor.value"><field name="autor"/></div>
+                                    <div class="o_mg_meta" t-if="record.paginas.raw_value">
+                                        <span><field name="paginas"/> pág.</span>
+                                    </div>
+                                    <div class="o_mg_genres" t-if="record.genero_ids.raw_value.length">
+                                        <field name="genero_ids" widget="many2many_tags"/>
+                                        <span t-if="record.genero_ids.raw_value.length &gt; 1" class="o_mg_more"
+                                              t-esc="'+' + (record.genero_ids.raw_value.length - 1)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_libro_form" model="ir.ui.view">
+            <field name="name">libreria.libro.form</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <form string="Ficha" class="o_libreria_ficha">
+                    <sheet>
+                        <div class="o_mf_layout">
+                            <div class="o_mf_cover_col">
+                                <div class="o_mf_cover">
+                                    <field name="image" widget="image" nolabel="1" options='{"preview_image": "image"}'/>
+                                    <span class="o_mf_fav" title="Favorito">
+                                        <field name="is_favorite" widget="priority" nolabel="1"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="o_mf_main">
+                                <div class="o_mf_kicker">
+                                    <field name="lectura" widget="badge" readonly="1" invisible="lectura == 'no_leido'"
+                                           decoration-info="lectura == 'leyendo'" decoration-success="lectura == 'leido'"/>
+                                </div>
+
+                                <div class="oe_title o_mf_title">
+                                    <label for="name" string="Título del libro"/>
+                                    <h1>
+                                        <field name="name" widget="text" placeholder="Ej. Tokio blues" rows="1"/>
+                                    </h1>
+                                    <div class="o_mf_author">
+                                        <span class="o_mf_by" invisible="not autor">por</span>
+                                        <field name="autor" placeholder="Nombre del autor/a"/>
+                                    </div>
+                                </div>
+
+                                <div class="o_mf_cards">
+                                    <group string="Detalles" class="o_mf_card">
+                                        <field name="paginas" string="Páginas"/>
+                                        <field name="genero_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    </group>
+                                    <group string="Lectura" class="o_mf_card">
+                                        <field name="lectura" widget="radio" options="{'horizontal': true}" class="o_mf_type"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_libro_search" model="ir.ui.view">
+            <field name="name">libreria.libro.search</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Título o contenido"/>
+                    <field name="genero_ids"/>
+                    <field name="is_favorite"/>
+
+                    <filter name="filter_favorito" string="Favoritos" domain="[('is_favorite', '=', 'si')]"/>
+                    <filter name="filter_no_leido" string="Pendientes" domain="[('lectura', '=', 'no_leido')]"/>
+                    <filter name="filter_leyendo" string="Leyendo" domain="[('lectura', '=', 'leyendo')]"/>
+                    <filter name="filter_leido" string="Leídos" domain="[('lectura', '=', 'leido')]"/>
+                    <group expand="0" string="Agrupar por...">
+                        <filter name="group_by_autor" string="Autores" context="{'group_by': 'autor'}"/>
+                        <filter name="group_by_lectura" string="Lectura" context="{'group_by': 'lectura'}"/>
+                    </group>
+
+                    <searchpanel>
+                        <field name="is_favorite" string="Favoritos" icon="fa-star" color="#f1c40f" enable_counters="1" select="multi"/>
+                        <field name="lectura" string="Lectura" icon="fa-book" enable_counters="1" select="multi"/>
+                        <field name="genero_ids" string="Géneros" icon="fa-tags" enable_counters="1" select="multi"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_libro_list" model="ir.ui.view">
+            <field name="name">libreria.libro.list</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <list string="Biblioteca Libros" class="o_libreria_list" multi_edit="1" editable="bottom">
+                    <field name="is_favorite" widget="priority" nolabel="1" width="48px"/>
+                    <field name="image" widget="image" options="{'size': [48, 72]}" string="Portada" class="o_ll_cover" width="72px"/>
+                    <field name="name" string="Título" class="o_ll_title"/>
+                    <field name="autor" optional="show"/>
+                    <field name="paginas" string="Páginas" optional="show" sum="Total páginas" width="110px"/>
+                    <field name="lectura" widget="badge" decoration-success="lectura == 'leido'" decoration-info="lectura == 'leyendo'" decoration-muted="lectura == 'no_leido'" string="Lectura" width="110px"/>
+                    <field name="genero_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_libro_graph" model="ir.ui.view">
+            <field name="name">libreria.libro.graph</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <graph string="Libros por estado de lectura" type="bar">
+                    <field name="lectura"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_libro_pivot" model="ir.ui.view">
+            <field name="name">libreria.libro.pivot</field>
+            <field name="model">libreria.libro</field>
+            <field name="arch" type="xml">
+                <pivot string="Análisis de Lectura">
+                    <field name="lectura" type="row"/>
+                    <field name="paginas" string="Páginas" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_libro_window" model="ir.actions.act_window">
+            <field name="name">Libros</field>
+            <field name="res_model">libreria.libro</field>
+            <field name="view_mode">kanban,list,graph,pivot,form</field>
+            <field name="context">{'pivot_measures': ['__count', 'paginas']}</field>
+        </record>
+
+        <!-- Configuración: géneros (modelos separados, lista editable con color) -->
+        <record id="view_genero_list" model="ir.ui.view">
+            <field name="name">libreria.genero.list</field>
+            <field name="model">libreria.genero</field>
+            <field name="arch" type="xml">
+                <list string="Géneros de manga" editable="bottom" default_order="name">
+                    <field name="name" placeholder="Ej. Aventura"/>
+                    <field name="color" widget="color_picker"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_genero_search" model="ir.ui.view">
+            <field name="name">libreria.genero.search</field>
+            <field name="model">libreria.genero</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Género"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_genero_window" model="ir.actions.act_window">
+            <field name="name">Géneros de manga</field>
+            <field name="res_model">libreria.genero</field>
+            <field name="view_mode">list</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Crea tu primer género de manga</p>
+                <p>Los géneros sirven para clasificar y filtrar tus mangas. El color se muestra en sus etiquetas.</p>
+            </field>
+        </record>
+
+        <record id="view_genero_libro_list" model="ir.ui.view">
+            <field name="name">libreria.genero.libro.list</field>
+            <field name="model">libreria.genero.libro</field>
+            <field name="arch" type="xml">
+                <list string="Géneros de libro" editable="bottom" default_order="name">
+                    <field name="name" placeholder="Ej. Novela histórica"/>
+                    <field name="color" widget="color_picker"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_genero_libro_search" model="ir.ui.view">
+            <field name="name">libreria.genero.libro.search</field>
+            <field name="model">libreria.genero.libro</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Género"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_genero_libro_window" model="ir.actions.act_window">
+            <field name="name">Géneros de libro</field>
+            <field name="res_model">libreria.genero.libro</field>
+            <field name="view_mode">list</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Crea tu primer género de libro</p>
+                <p>Los géneros sirven para clasificar y filtrar tus libros. El color se muestra en sus etiquetas.</p>
+            </field>
+        </record>
+
+        <!-- Autores: gestión simple; no modifica relaciones con mangas ni libros -->
+        <record id="view_autor_list" model="ir.ui.view">
+            <field name="name">libreria.autor.list</field>
+            <field name="model">libreria.autor</field>
+            <field name="arch" type="xml">
+                <list string="Autores" default_order="name">
+                    <field name="imagen" widget="image" options="{'size': [45, 45]}" string="Foto" class="rounded-circle" width="70px"/>
+                    <field name="name" decoration-bf="1"/>
+                    <field name="pais_origen" optional="show"/>
+                    <field name="fecha_nacimiento" optional="show"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_autor_form" model="ir.ui.view">
+            <field name="name">libreria.autor.form</field>
+            <field name="model">libreria.autor</field>
+            <field name="arch" type="xml">
+                <form string="Autor">
+                    <sheet>
+                        <field name="imagen" widget="image" class="oe_avatar" options="{'preview_image': 'imagen'}"/>
+                        <div class="oe_title">
+                            <label for="name" string="Nombre"/>
+                            <h1><field name="name" placeholder="Ej. Haruki Murakami"/></h1>
+                        </div>
+                        <group>
+                            <group string="Datos">
+                                <field name="pais_origen"/>
+                                <field name="fecha_nacimiento"/>
+                            </group>
+                            <group string="Libros">
+                                <field name="libro_ids" widget="many2many_tags" readonly="1" nolabel="1" placeholder="Sin libros asignados"/>
+                            </group>
+                        </group>
+                        <group string="Biografía">
+                            <field name="biografia" nolabel="1" placeholder="Opcional"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_autor_search" model="ir.ui.view">
+            <field name="name">libreria.autor.search</field>
+            <field name="model">libreria.autor</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Nombre"/>
+                    <field name="pais_origen"/>
+                    <group expand="0" string="Agrupar por...">
+                        <filter name="group_by_pais" string="País" context="{'group_by': 'pais_origen'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_autor_window" model="ir.actions.act_window">
+            <field name="name">Autores</field>
+            <field name="res_model">libreria.autor</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Añade tu primer autor</p>
+                <p>Consulta y edita los datos de los autores.</p>
+            </field>
+        </record>
+
+        <menuitem id="libreria_menu_root" name="Biblioteca" sequence="10" web_icon="Libreria,static/description/icon.svg" />
+
+        <menuitem id="libreria_menu_categories" name="Catálogo" parent="libreria_menu_root" sequence="10" />
+
+        <menuitem id="libreria_menu_manga" name="Mangas" parent="libreria_menu_categories" action="action_manga_window" sequence="10" />
+        <menuitem id="libreria_menu_libro" name="Libros" parent="libreria_menu_categories" action="action_libro_window" sequence="20" />
+        <menuitem id="libreria_menu_autor" name="Autores" parent="libreria_menu_categories" action="action_autor_window" sequence="30" />
+
+        <menuitem id="libreria_menu_config" name="Configuración" parent="libreria_menu_root" sequence="90" />
+        <menuitem id="libreria_menu_genero" name="Géneros de manga" parent="libreria_menu_config" action="action_genero_window" sequence="10" />
+        <menuitem id="libreria_menu_genero_libro" name="Géneros de libro" parent="libreria_menu_config" action="action_genero_libro_window" sequence="20" />
+    </data>
+</odoo>

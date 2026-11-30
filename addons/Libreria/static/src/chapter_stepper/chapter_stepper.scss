@@ -1,0 +1,27 @@
+// Botones −/+ del número de capítulos (ficha de Manga). Sobrio, mismo morado que la ficha.
+.o_mg_stepper {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+
+    .o_input.o_mg_step_input {
+        width: 64px; min-width: 0; flex: 0 0 64px; padding: 0; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600;
+    }
+    .o_mg_step {
+        flex: none; width: 34px; height: 34px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--bs-border-color, #e5e7eb); border-radius: 50%;
+        background: transparent; color: #714b67; font-size: 12px; line-height: 1;
+        cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+
+        &:hover:not(:disabled) { background: rgba(113, 75, 103, .08); border-color: #714b67; }
+        &:active:not(:disabled) { transform: scale(.94); }
+        &:focus-visible { outline: 2px solid #714b67; outline-offset: 2px; }
+        &:disabled { opacity: .35; cursor: default; }
+    }
+    @media (max-width: 767.98px) {
+        gap: 10px;
+        .o_mg_step { width: 44px; height: 44px; font-size: 14px; }   // zona táctil cómoda
+        .o_input.o_mg_step_input { width: 72px; flex-basis: 72px; height: 44px; font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .o_mg_step { transition: none; } }
+}

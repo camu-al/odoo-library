@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_libreria_manga,libreria.manga,model_libreria_manga,base.group_user,1,1,1,1
+access_libreria_libro,libreria.libro,model_libreria_libro,base.group_user,1,1,1,1
+access_libreria_autor,libreria.autor,model_libreria_autor,base.group_user,1,1,1,1
+access_libreria_genero,libreria.genero,model_libreria_genero,base.group_user,1,1,1,1
+access_libreria_genero_libro_manager,libreria.genero.libro,model_libreria_genero_libro,base.group_user,1,1,1,1

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Biblioteca">
+  <rect width="100" height="100" rx="22" fill="#f4eef2"/>
+  <path fill="#714b67" d="M47 31 L22 25 V69 L47 75 Z"/>
+  <path fill="#714b67" d="M53 31 L78 25 V69 L53 75 Z"/>
+</svg>

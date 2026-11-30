@@ -1,0 +1,44 @@
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+*.env
+*.conf
+*.conf.*
+!*.conf.template
+*.pem
+*.key
+*.dump
+*.sql
+*.tgz
+*.tar.gz
+
+# --- Datos reales y copias ---
+backups/
+datos/
+
+# --- Material privado fuera del repositorio ---
+historico-privado/
+propuestas/
+yay.gitlear/
+
+# --- Operación privada de este equipo (producción real, backups propios, documentación interna) ---
+docker-compose.produccion.yml
+ops/
+docs/
+
+# --- Generados / cachés ---
+__pycache__/
+*.pyc
+node_modules/
+dist/
+graphify-out/
+*.log
+
+# --- Entorno privado de IA y editor ---
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.claude.json
+.mcp.json
+.vscode/

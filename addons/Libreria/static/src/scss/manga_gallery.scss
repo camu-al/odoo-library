@@ -1,0 +1,428 @@
+// Galería de mangas: portadas protagonistas, paleta neutra, mucho espacio.
+// Todo va acotado a .o_libreria_gallery (y a su panel de búsqueda) para no afectar a otras vistas.
+
+$mg-accent: #714b67;       // morado de Odoo, ya usado en la ficha individual propuesta
+$mg-ok: #3f7d5c;
+$mg-ink: var(--bs-body-color, #1f2430);
+$mg-muted: var(--bs-secondary-color, #6b7280);
+$mg-line: var(--bs-border-color, #e5e7eb);
+
+.o_libreria_gallery {
+    // ---- Cuadrícula responsive (vista sin agrupar) ----
+    .o_kanban_renderer.o_kanban_ungrouped,
+    &.o_kanban_renderer.o_kanban_ungrouped {
+        display: grid !important;
+        // Legibilidad primero: tarjetas de al menos 168 px y nunca más de 9 columnas
+        // (en pantallas grandes salen ~7-9; en tablet 4-5; en móvil 2).
+        // El mínimo baja en pantallas más pequeñas (tablet ~3-4 columnas, móvil 2).
+        --mg-gap: 28px;
+        --mg-min: 132px;
+        grid-template-columns: repeat(auto-fill, minmax(unquote("max(var(--mg-min), calc((100% - 8 * var(--mg-gap)) / 9))"), 1fr));
+        gap: 36px var(--mg-gap);
+        @media (min-width: 1200px) { --mg-min: 150px; }
+        @media (min-width: 1600px) { --mg-min: 168px; }
+        @media (max-width: 767.98px) {
+            --mg-gap: 14px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px var(--mg-gap);
+        }
+        padding: 32px clamp(14px, 3vw, 48px) 48px !important;
+        align-items: start;
+
+        .o_kanban_record {
+            width: auto !important;
+            min-width: 0;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            flex: none !important;
+        }
+        // Odoo añade huecos fantasma para alinear la última fila: aquí sobran.
+        .o_kanban_ghost { display: none !important; }
+    }
+
+    // ---- Tarjeta ----
+    .o_mg_card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        cursor: pointer;
+    }
+
+    .o_mg_cover {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        border-radius: 6px;
+        overflow: hidden;
+        background: rgba(127, 127, 127, .12);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .10), 0 6px 18px -8px rgba(0, 0, 0, .28);
+        transition: transform .25s ease, box-shadow .25s ease;
+
+        .o_mg_img, .o_field_image { display: block; width: 100%; height: 100%; margin: 0; }
+        img {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: cover;
+            display: block;
+        }
+    }
+    .o_mg_card:hover .o_mg_cover {
+        transform: translateY(-3px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .10), 0 14px 28px -10px rgba(0, 0, 0, .35);
+    }
+    .o_mg_card:focus-visible { outline: 2px solid $mg-accent; outline-offset: 4px; border-radius: 6px; }
+
+    // Favorito: discreto; visible al pasar el ratón o si está marcado.
+    .o_mg_fav {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .92);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+        opacity: .85;
+        transition: opacity .15s ease;
+
+        .o_field_widget, .o_priority { margin: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .o_priority_star { font-size: 15px; line-height: 1; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
+    }
+    @media (hover: hover) {
+        .o_mg_fav { opacity: 0; }
+        .o_mg_card:hover .o_mg_fav,
+        .o_mg_fav:focus-within,
+        .o_mg_fav:has(.fa-star:not(.fa-star-o)) { opacity: 1; }
+    }
+
+    // Leído: sello pequeño y translúcido; el check lo hace legible sin ocupar la portada.
+    .o_mg_read {
+        position: absolute;
+        left: 6px;
+        bottom: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 7px 1px 6px;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 16px;
+        letter-spacing: .03em;
+        color: #fff;
+        background: rgba(30, 36, 33, .62);
+        border-radius: 999px;
+        backdrop-filter: blur(6px);
+        .fa { font-size: 9px; color: #7fd1a4; }
+    }
+
+    // ---- Texto ----
+    .o_mg_body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+    // Título: 2 líneas fijas (la altura no salta entre tarjetas con título corto o largo).
+    .o_mg_title {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -.01em;
+        color: $mg-ink;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        min-height: 2.7em;
+    }
+
+    // Metadatos: una sola línea; si falta espacio, se recorta el final en vez de saltar de línea.
+    .o_mg_meta {
+        font-size: 13px;
+        line-height: 18px;
+        color: $mg-muted;
+        display: flex;
+        flex-wrap: wrap;           // solo salta de línea en casos raros (p. ej. «Finalizado» + muchos capítulos)
+        align-items: center;
+        row-gap: 3px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+
+        > span { flex: 0 0 auto; }
+        > span + span:not(.o_mg_pub)::before { content: "·"; margin: 0 5px; opacity: .6; }
+    }
+    // Estado de publicación: etiqueta pequeña, en línea con tipo y capítulos (sin separador).
+    // «En curso» en el acento; «Finalizado» con el mismo formato, en gris.
+    .o_mg_meta > span:has(+ .o_mg_pub) { margin-right: 6px; }   // separación sin sangrar la etiqueta si baja de línea
+    .o_mg_pub {
+        margin-left: 0;
+        padding: 0 6px;
+        font-size: 11px;
+        line-height: 17px;
+        font-weight: 600;
+        letter-spacing: .02em;
+        border-radius: 999px;
+        &::before { display: none !important; }
+    }
+    .o_mg_pub_publicandose { color: $mg-accent; background: rgba($mg-accent, .10); }
+    .o_mg_pub_finalizado { color: $mg-muted; background: rgba(127, 127, 127, .14); }
+    @media (max-width: 1599.98px) {
+        .o_mg_meta { font-size: 12px; > span + span:not(.o_mg_pub)::before { margin: 0 4px; } > span:has(+ .o_mg_pub) { margin-right: 5px; } }
+        .o_mg_pub { padding: 0 6px; font-size: 10.5px; }
+    }
+
+    // Autor (libros): una línea, recortada con puntos suspensivos.
+    .o_mg_author {
+        font-size: 13px;
+        line-height: 18px;
+        color: $mg-muted;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: -2px;
+    }
+    // «Leyendo»: mismo sello que «Leído», con el icono en tono del acento.
+    .o_mg_reading .fa { color: #d3b3c9; }
+
+    // Géneros: un género completo (sin recortes) y «+N» con el resto.
+    .o_mg_genres {
+        display: flex;
+        flex-wrap: wrap;           // si ni siquiera cabe «género + N», el «+N» baja en vez de cortar la etiqueta
+        align-items: center;
+        gap: 2px 6px;
+        min-width: 0;
+
+        .o_field_many2many_tags { min-width: 0; max-width: 100%; flex: 0 1 auto; > div { flex-wrap: nowrap !important; gap: 4px !important; } }
+        .o_tag {
+            margin: 0;
+            padding: 0 9px;
+            font-size: 13px;
+            line-height: 22px;
+            font-weight: 500;
+            color: $mg-ink !important;
+            background: transparent !important;
+            border: 1px solid $mg-line;
+            border-radius: 999px;
+            flex: 0 0 auto !important;
+            white-space: nowrap;
+            &::before { display: none !important; }
+            .o_tag_badge_text { color: inherit; }
+            &:nth-child(n+2) { display: none !important; }
+        }
+        .o_mg_more {
+            flex: none;
+            font-size: 12px;
+            line-height: 20px;
+            font-weight: 600;
+            color: $mg-muted;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    // ---- Vista agrupada: columnas estrechas, tarjeta horizontal ----
+    .o_kanban_group .o_mg_card {
+        flex-direction: row;
+        gap: 14px;
+        align-items: flex-start;
+
+        .o_mg_cover { width: 72px; flex: none; border-radius: 4px; }
+        .o_mg_read { left: 4px; bottom: 4px; padding: 0 5px; font-size: 9px; line-height: 14px; .fa { display: none; } }
+    }
+}
+
+// ---- Panel de filtros (lateral) y barra de búsqueda, solo con la galería ----
+.o_content:has(.o_libreria_gallery) {
+    .o_search_panel {
+        padding: 24px 16px 24px 20px;
+        font-size: 13px;
+
+        .o_search_panel_section_header {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: $mg-muted;
+            padding: 20px 0 8px;
+            border: 0;
+
+            i { color: $mg-muted !important; opacity: .7; margin-right: 6px; }
+        }
+        .o_search_panel_category_value,
+        .o_search_panel_filter_value { padding: 2px 0; }
+
+        .o_search_panel_filter_value label,
+        .o_search_panel_label { font-weight: 400; color: $mg-ink; }
+        .o_search_panel_counter { color: $mg-muted; font-size: 11px; font-variant-numeric: tabular-nums; }
+        .o_search_panel_filter_value input:checked ~ .o_search_panel_label { font-weight: 600; color: $mg-accent; }
+    }
+}
+
+// ---- Ficha individual: mismo lenguaje (portada protagonista, tarjetas suaves, acento morado) ----
+.o_libreria_ficha {
+    // Más ancho que antes (1040) para aprovechar pantallas grandes, sin llegar a estirarse.
+    // La hoja se centra en toda la pantalla (Odoo la dejaba pegada a la izquierda en xxl).
+    .o_form_sheet_bg { flex: 1 1 100%; width: 100%; max-width: none; }
+    .o_form_sheet { max-width: 1320px; margin-left: auto !important; margin-right: auto !important; }
+
+    .o_mf_layout {
+        display: grid;
+        grid-template-columns: minmax(200px, 300px) 1fr;
+        gap: 16px clamp(20px, 4vw, 44px);
+        align-items: start;
+        padding-top: 8px;
+    }
+
+    .o_mf_cover {
+        position: relative;
+        aspect-ratio: 2 / 3;
+        border-radius: 8px;
+        overflow: hidden;
+        background: rgba(127, 127, 127, .12);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .10), 0 14px 32px -12px rgba(0, 0, 0, .35);
+
+        .o_field_image, .o_field_widget:not(.o_field_priority) { display: block; width: 100%; height: 100%; margin: 0; }
+        img { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover; }
+    }
+    .o_mf_fav {
+        position: absolute; top: 10px; right: 10px; z-index: 2;
+        width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+        .o_field_widget, .o_priority { margin: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .o_priority_star { font-size: 16px; line-height: 1; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
+    }
+
+    .o_mf_kicker {
+        display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 22px; margin-bottom: 6px;
+        .o_field_widget { width: auto; }
+        .o_badge { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+    }
+
+    .o_mf_title {
+        margin-bottom: 20px;
+        > label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: $mg-muted; margin-bottom: 2px; }
+        h1 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.2; letter-spacing: -.015em; font-weight: 700; margin: 0; }
+        h1 .o_input, h1 textarea { padding-left: 0; line-height: 1.2; font-size: inherit; font-weight: inherit; }
+    }
+
+    .o_mf_cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: stretch;      // Información y Progreso con la misma altura
+    }
+    .o_mf_card {
+        margin: 0 !important;
+        padding: 16px 18px 8px;
+        border: 1px solid $mg-line;
+        border-radius: 12px;
+        min-width: 0;
+
+        .o_horizontal_separator {
+            font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+            color: $mg-muted; margin: 0 0 8px; padding: 0; border: 0;
+        }
+        .o_td_label .o_form_label { color: $mg-muted; font-weight: 500; }
+        .o_field_radio .o_radio_item { min-height: 36px; display: inline-flex; align-items: center; margin-right: 14px; }
+        .o_field_radio .o_radio_input { margin-right: 8px; }
+        .o_field_radio .o_form_label, .o_field_radio label { margin: 0; font-weight: 400; }
+        .o_field_radio .o_radio_input:checked + label { color: $mg-accent; font-weight: 600; }
+    }
+    // Tipo: etiqueta arriba y las tres opciones en tres columnas iguales (nunca una huérfana).
+    .o_mf_card .o_wrap_field:has(.o_mf_type) .o_cell:not(.o_td_label) { grid-column: 1 / -1; }
+    .o_mf_card .o_mf_type .o_horizontal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+    .o_mf_card .o_mf_type .o_radio_item { margin-right: 0; }
+    // Autor bajo el título (libros): «por» + campo editable, en gris.
+    .o_mf_author {
+        display: flex; align-items: baseline; gap: 6px; color: $mg-muted; font-size: 16px; margin-top: 2px;
+        .o_field_widget { flex: 1 1 auto; min-width: 0; width: auto; }
+        .o_input { padding-left: 0; color: inherit; }
+        .o_mf_by { flex: none; }
+    }
+
+    // Etiquetas de género y autor: tamaño cómodo para tocar
+    .o_field_many2many_tags .o_tag { font-size: 13px; }
+
+    @media (max-width: 991.98px) {
+        .o_mf_cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767.98px) {
+        .o_mf_layout { grid-template-columns: 1fr; }
+        .o_mf_cover_col { width: 62%; max-width: 220px; margin: 0 auto; }
+        .o_mf_cards { grid-template-columns: 1fr; }
+    }
+}
+
+// ---- Listas de Mangas y Libros: mismo lenguaje que galería y ficha (sobrias, portada pequeña, píldoras suaves) ----
+.o_libreria_list {
+    font-size: 14px;
+
+    thead th {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: $mg-muted;
+        border-bottom: 1px solid $mg-line;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    tbody > tr > td { vertical-align: middle; padding-top: 6px; padding-bottom: 6px; border-color: rgba(127, 127, 127, .12); }
+    tbody > tr:not(.o_selected_row):hover > td { background: rgba($mg-accent, .05); }
+
+    // Portada: proporción 2:3 constante, esquinas suaves y sombra ligera
+    .o_ll_cover { margin: 0; }
+    .o_ll_cover img,
+    td[name="image"] img {
+        width: 48px !important;
+        height: 72px !important;
+        object-fit: cover;
+        border-radius: 4px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 4px 10px -6px rgba(0, 0, 0, .35);
+        background: rgba(127, 127, 127, .12);
+    }
+
+    // Título: protagonista
+    td[name="name"] { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: $mg-ink; }
+    td[name="autor"] { color: $mg-muted; }
+
+    // Números alineados y en gris
+    td[name="capitulos"], td[name="paginas"], th[data-name="capitulos"], th[data-name="paginas"] { font-variant-numeric: tabular-nums; }
+    td[name="capitulos"], td[name="paginas"] { color: $mg-muted; }
+    tfoot td { font-weight: 600; color: $mg-muted; font-variant-numeric: tabular-nums; border-top: 1px solid $mg-line; }
+
+    // Estados: píldoras suaves (acento = en curso/leyendo, verde = leído, gris = resto)
+    .o_field_badge .badge {
+        padding: 0 9px;
+        font-size: 12px;
+        line-height: 20px;
+        font-weight: 600;
+        letter-spacing: .02em;
+        border-radius: 999px;
+        border: 0;
+        background: rgba(127, 127, 127, .14) !important;
+        color: $mg-muted !important;
+        &.text-bg-info { background: rgba($mg-accent, .12) !important; color: $mg-accent !important; }
+        &.text-bg-success { background: rgba($mg-ok, .14) !important; color: $mg-ok !important; }
+        &.text-bg-warning { background: rgba(176, 125, 20, .14) !important; color: #8a6414 !important; }
+    }
+
+    // Géneros: mismo contorno que en la galería
+    td[name="genero_ids"] .o_tag {
+        color: $mg-ink !important;
+        background: transparent !important;
+        border: 1px solid $mg-line;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 0 8px;
+        &::before { display: none !important; }
+    }
+
+    // Favorito: estrella discreta
+    td[name="is_favorite"] .o_priority_star { font-size: 15px; }
+}

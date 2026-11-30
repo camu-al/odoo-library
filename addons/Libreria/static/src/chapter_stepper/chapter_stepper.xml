@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="Libreria.ChapterStepper">
+        <span t-if="props.readonly" t-esc="formattedValue"/>
+        <div t-else="" class="o_mg_stepper" t-att-class="{'o_mg_stepper_busy': state.busy}">
+            <button type="button" class="o_mg_step o_mg_step_minus" aria-label="Restar un capítulo" title="Restar un capítulo"
+                    t-att-disabled="!canDecrement" t-on-click.stop.prevent="onMinus">
+                <i class="fa fa-minus" aria-hidden="true"/>
+            </button>
+            <input t-ref="numpadDecimal"
+                   t-on-focusin="onFocusIn" t-on-focusout="onFocusOut"
+                   t-att-id="props.id" type="text" inputmode="numeric"
+                   class="o_input o_mg_step_input" autocomplete="off"
+                   aria-label="Número de capítulos"/>
+            <button type="button" class="o_mg_step o_mg_step_plus" aria-label="Sumar un capítulo" title="Sumar un capítulo"
+                    t-att-disabled="!canIncrement" t-on-click.stop.prevent="onPlus">
+                <i class="fa fa-plus" aria-hidden="true"/>
+            </button>
+        </div>
+    </t>
+</templates>

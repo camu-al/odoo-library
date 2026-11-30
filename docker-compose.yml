@@ -1,0 +1,70 @@
+# Biblioteca personal (Odoo 18 + PostgreSQL 15). Configuración pública y genérica.
+#
+#   cp .env.example .env     # y edita las contraseñas
+#   docker compose up -d     # primera vez: crea la base e instala el módulo Libreria
+#
+# Los datos viven en volúmenes Docker propios de este proyecto (db-data, odoo-data).
+# Nunca ejecutes "docker compose down -v": borraría los volúmenes con tus datos.
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Tarea de un solo uso: crea la base de datos e instala el módulo (idempotente).
+  init:
+    image: odoo:18
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      DB_NAME: ${DB_NAME:-libreria}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD en .env}
+      ODOO_LANG: ${ODOO_LANG:-es_ES}
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./addons:/mnt/extra-addons:ro
+      - ./docker/init.sh:/init.sh:ro
+      - odoo-data:/var/lib/odoo
+    restart: "no"
+
+  odoo:
+    image: odoo:18
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    ports:
+      # Solo accesible desde tu equipo. Para abrirlo a la red local, cambia 127.0.0.1 por 0.0.0.0.
+      - "127.0.0.1:${ODOO_PORT:-8069}:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      DB_NAME: ${DB_NAME:-libreria}
+      MASTER_PASSWORD: ${MASTER_PASSWORD:?Define MASTER_PASSWORD en .env}
+    entrypoint: ["/bin/sh", "/start.sh"]
+    volumes:
+      - ./addons:/mnt/extra-addons:ro
+      - ./docker/start.sh:/start.sh:ro
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:
