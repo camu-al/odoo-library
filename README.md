@@ -22,33 +22,26 @@ Se instala con **Docker Compose** y utiliza **PostgreSQL** para conservar la col
 
 ## 📸 Capturas de la aplicación
 
-Todas las capturas muestran la aplicación real con datos ficticios y portadas de demostración.
+Capturas de la interfaz real con datos ficticios y portadas generadas para la demostración.
 
-### 📚 Mangas, manhwas y manhuas
+<table>
+  <tr>
+    <td width="50%"><a href="assets/screenshots/galeria-mangas.png"><img src="assets/screenshots/galeria-mangas.png" alt="Galería de mangas con filtros laterales"></a><br><sub><b>Mangas</b>: galería con filtros por favorito, tipo, lectura, estado y género.</sub></td>
+    <td width="50%"><a href="assets/screenshots/ficha-manga.png"><img src="assets/screenshots/ficha-manga.png" alt="Ficha de un manga"></a><br><sub><b>Ficha de manga</b>: portada, tipo, géneros y progreso de lectura.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="assets/screenshots/galeria-libros.png"><img src="assets/screenshots/galeria-libros.png" alt="Galería de libros con filtros laterales"></a><br><sub><b>Libros</b>: galería con filtros por favorito, lectura y género.</sub></td>
+    <td width="50%"><a href="assets/screenshots/ficha-libro.png"><img src="assets/screenshots/ficha-libro.png" alt="Ficha de un libro"></a><br><sub><b>Ficha de libro</b>: autor/a, páginas, géneros y estado de lectura.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="assets/screenshots/autores.png"><img src="assets/screenshots/autores.png" alt="Gestión de autores"></a><br><sub><b>Autores</b>: foto, país y fecha de nacimiento.</sub></td>
+    <td width="50%"><a href="assets/screenshots/generos.png"><img src="assets/screenshots/generos.png" alt="Gestión de géneros"></a><br><sub><b>Géneros</b>: listas independientes para mangas y libros, con color.</sub></td>
+  </tr>
+</table>
 
-| Galería de mangas | Ficha individual |
-|:---:|:---:|
-| [![Galería de mangas](assets/screenshots/galeria-mangas.png)](assets/screenshots/galeria-mangas.png) | [![Ficha de manga](assets/screenshots/ficha-manga.png)](assets/screenshots/ficha-manga.png) |
+**Vista móvil** (galería y ficha):
 
-### 📖 Libros
-
-| Galería de libros | Ficha individual |
-|:---:|:---:|
-| [![Galería de libros](assets/screenshots/galeria-libros.png)](assets/screenshots/galeria-libros.png) | [![Ficha de libro](assets/screenshots/ficha-libro.png)](assets/screenshots/ficha-libro.png) |
-
-### 🗂️ Organización
-
-| Autores | Géneros |
-|:---:|:---:|
-| [![Autores](assets/screenshots/autores.png)](assets/screenshots/autores.png) | [![Géneros](assets/screenshots/generos.png)](assets/screenshots/generos.png) |
-
-### 📱 Versión móvil
-
-<p align="center">
-  <a href="assets/screenshots/vista-movil.png">
-    <img src="assets/screenshots/vista-movil.png" alt="Vista móvil de Odoo Library" width="420">
-  </a>
-</p>
+<img src="assets/screenshots/vista-movil.png" alt="Galería y ficha de un manga en móvil" width="420">
 
 
 ## 🛠️ Tecnologías
