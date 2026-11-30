@@ -90,36 +90,6 @@ Capturas de la interfaz real con datos ficticios y portadas generadas para la de
   <sub>Versión móvil de la galería y la ficha individual.</sub>
 </p>
 
-### 🗂️ Organización
-
-<p align="center">
-  <a href="assets/screenshots/autores.png">
-    <img src="assets/screenshots/autores.png" alt="Gestión de autores" width="48%" />
-  </a>
-  <a href="assets/screenshots/generos.png">
-    <img src="assets/screenshots/generos.png" alt="Gestión de géneros" width="48%" />
-  </a>
-</p>
-
-<p align="center">
-  <sub><b>Izquierda:</b> gestión de autores.  
-  <b>Derecha:</b> listas de géneros para mangas y libros.</sub>
-</p>
-
----
-
-### 📱 Vista móvil
-
-<p align="center">
-  <a href="assets/screenshots/vista-movil.png">
-    <img src="assets/screenshots/vista-movil.png" alt="Vista móvil de Odoo Library" width="360" />
-  </a>
-</p>
-
-<p align="center">
-  <sub>Versión móvil de la galería y la ficha individual.</sub>
-</p>
-
 ## 🛠️ Tecnologías
 
 | Área | Tecnologías |
