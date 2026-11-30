@@ -10,7 +10,7 @@ Biblioteca personal para Odoo 18
 * Seguimiento de lectura y de capítulos.
 * Vistas kanban (galería), lista y formulario en español.
 """,
-    'author': "Libreria contributors",
+    'author': "camu.dev",
     'category': 'Productivity',
     'version': '18.0.1.0.0',
 

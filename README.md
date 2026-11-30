@@ -2,6 +2,28 @@
 
 Módulo de Odoo 18 para catalogar mangas y libros: portadas, géneros, autores, favoritos y seguimiento de lectura. La interfaz está en español. Se instala con Docker en un solo comando y funciona en Windows, macOS y Linux.
 
+## Capturas
+
+Capturas con datos ficticios y portadas generadas para la demostración.
+
+**Galería de mangas**, con filtros por favorito, tipo, lectura, estado y género:
+
+![Galería de mangas](assets/screenshots/galeria.png)
+
+**Ficha de un manga** (escritorio y móvil):
+
+![Ficha de un manga en escritorio](assets/screenshots/ficha.png)
+
+<img src="assets/screenshots/ficha-movil.png" alt="Ficha de un manga en móvil" width="260">
+
+## Características
+
+- Catálogo de **mangas** (manga, manhua y manhwa) y de **libros**, con portada, géneros y autores.
+- Favoritos, estado de lectura y de publicación, y contador de capítulos.
+- Vistas de galería, lista, gráfico y tabla dinámica, con filtros laterales.
+- Interfaz adaptable a escritorio y móvil, en español.
+- Instalación con un solo comando mediante Docker; scripts de backup y recuperación incluidos.
+
 ## Requisitos
 
 - [Docker](https://docs.docker.com/get-docker/) con Docker Compose v2 (Docker Desktop en Windows y macOS).
