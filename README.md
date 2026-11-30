@@ -19,23 +19,37 @@ Se instala con **Docker Compose** y utiliza **PostgreSQL** para conservar la col
 - **Diseño responsive:** interfaz personalizada con XML, SCSS y JavaScript.
 - **Datos persistentes:** copias de seguridad y restauración de la base de datos y las portadas.
 
-## 📸 Capturas
 
-*Imágenes de demostración con datos ficticios y portadas generadas.*
+## 📸 Capturas de la aplicación
 
-**Galería de mangas**
+Todas las capturas muestran la aplicación real con datos ficticios y portadas de demostración.
 
-![Galería de mangas](assets/screenshots/galeria.png)
+### 📚 Mangas, manhwas y manhuas
 
-**Ficha individual — escritorio**
+| Galería de mangas | Ficha individual |
+|:---:|:---:|
+| [![Galería de mangas](assets/screenshots/galeria-mangas.png)](assets/screenshots/galeria-mangas.png) | [![Ficha de manga](assets/screenshots/ficha-manga.png)](assets/screenshots/ficha-manga.png) |
 
-![Ficha de manga en escritorio](assets/screenshots/ficha.png)
+### 📖 Libros
 
-**Ficha individual — móvil**
+| Galería de libros | Ficha individual |
+|:---:|:---:|
+| [![Galería de libros](assets/screenshots/galeria-libros.png)](assets/screenshots/galeria-libros.png) | [![Ficha de libro](assets/screenshots/ficha-libro.png)](assets/screenshots/ficha-libro.png) |
+
+### 🗂️ Organización
+
+| Autores | Géneros |
+|:---:|:---:|
+| [![Autores](assets/screenshots/autores.png)](assets/screenshots/autores.png) | [![Géneros](assets/screenshots/generos.png)](assets/screenshots/generos.png) |
+
+### 📱 Versión móvil
 
 <p align="center">
-  <img src="assets/screenshots/ficha-movil.png" alt="Ficha de manga en móvil" width="260">
+  <a href="assets/screenshots/vista-movil.png">
+    <img src="assets/screenshots/vista-movil.png" alt="Vista móvil de Odoo Library" width="420">
+  </a>
 </p>
+
 
 ## 🛠️ Tecnologías
 
