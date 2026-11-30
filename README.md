@@ -24,25 +24,101 @@ Se instala con **Docker Compose** y utiliza **PostgreSQL** para conservar la col
 
 Capturas de la interfaz real con datos ficticios y portadas generadas para la demostración.
 
-<table>
-  <tr>
-    <td width="50%"><a href="assets/screenshots/galeria-mangas.png"><img src="assets/screenshots/galeria-mangas.png" alt="Galería de mangas con filtros laterales"></a><br><sub><b>Mangas</b>: galería con filtros por favorito, tipo, lectura, estado y género.</sub></td>
-    <td width="50%"><a href="assets/screenshots/ficha-manga.png"><img src="assets/screenshots/ficha-manga.png" alt="Ficha de un manga"></a><br><sub><b>Ficha de manga</b>: portada, tipo, géneros y progreso de lectura.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="assets/screenshots/galeria-libros.png"><img src="assets/screenshots/galeria-libros.png" alt="Galería de libros con filtros laterales"></a><br><sub><b>Libros</b>: galería con filtros por favorito, lectura y género.</sub></td>
-    <td width="50%"><a href="assets/screenshots/ficha-libro.png"><img src="assets/screenshots/ficha-libro.png" alt="Ficha de un libro"></a><br><sub><b>Ficha de libro</b>: autor/a, páginas, géneros y estado de lectura.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="assets/screenshots/autores.png"><img src="assets/screenshots/autores.png" alt="Gestión de autores"></a><br><sub><b>Autores</b>: foto, país y fecha de nacimiento.</sub></td>
-    <td width="50%"><a href="assets/screenshots/generos.png"><img src="assets/screenshots/generos.png" alt="Gestión de géneros"></a><br><sub><b>Géneros</b>: listas independientes para mangas y libros, con color.</sub></td>
-  </tr>
-</table>
+### 🟪 Mangas, manhwas y manhuas
 
-**Vista móvil** (galería y ficha):
+<p align="center">
+  <a href="assets/screenshots/galeria-mangas.png">
+    <img src="assets/screenshots/galeria-mangas.png" alt="Galería de mangas" width="48%" />
+  </a>
+  <a href="assets/screenshots/ficha-manga.png">
+    <img src="assets/screenshots/ficha-manga.png" alt="Ficha de manga" width="48%" />
+  </a>
+</p>
 
-<img src="assets/screenshots/vista-movil.png" alt="Galería y ficha de un manga en móvil" width="420">
+<p align="center">
+  <sub><b>Izquierda:</b> galería con filtros por favorito, tipo, lectura, estado y género.  
+  <b>Derecha:</b> ficha individual con portada, tipo, géneros y progreso de lectura.</sub>
+</p>
 
+---
+
+### 📚 Libros
+
+<p align="center">
+  <a href="assets/screenshots/galeria-libros.png">
+    <img src="assets/screenshots/galeria-libros.png" alt="Galería de libros" width="48%" />
+  </a>
+  <a href="assets/screenshots/ficha-libro.png">
+    <img src="assets/screenshots/ficha-libro.png" alt="Ficha de libro" width="48%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub><b>Izquierda:</b> galería de libros con filtros y portadas.  
+  <b>Derecha:</b> ficha individual con autor/a, páginas, géneros y estado de lectura.</sub>
+</p>
+
+---
+
+### 🗂️ Organización
+
+<p align="center">
+  <a href="assets/screenshots/autores.png">
+    <img src="assets/screenshots/autores.png" alt="Gestión de autores" width="48%" />
+  </a>
+  <a href="assets/screenshots/generos.png">
+    <img src="assets/screenshots/generos.png" alt="Gestión de géneros" width="48%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub><b>Izquierda:</b> gestión de autores.  
+  <b>Derecha:</b> listas de géneros para mangas y libros.</sub>
+</p>
+
+---
+
+### 📱 Vista móvil
+
+<p align="center">
+  <a href="assets/screenshots/vista-movil.png">
+    <img src="assets/screenshots/vista-movil.png" alt="Vista móvil de Odoo Library" width="360" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Versión móvil de la galería y la ficha individual.</sub>
+</p>
+
+### 🗂️ Organización
+
+<p align="center">
+  <a href="assets/screenshots/autores.png">
+    <img src="assets/screenshots/autores.png" alt="Gestión de autores" width="48%" />
+  </a>
+  <a href="assets/screenshots/generos.png">
+    <img src="assets/screenshots/generos.png" alt="Gestión de géneros" width="48%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub><b>Izquierda:</b> gestión de autores.  
+  <b>Derecha:</b> listas de géneros para mangas y libros.</sub>
+</p>
+
+---
+
+### 📱 Vista móvil
+
+<p align="center">
+  <a href="assets/screenshots/vista-movil.png">
+    <img src="assets/screenshots/vista-movil.png" alt="Vista móvil de Odoo Library" width="360" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Versión móvil de la galería y la ficha individual.</sub>
+</p>
 
 ## 🛠️ Tecnologías
 
